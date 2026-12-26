@@ -8,7 +8,7 @@
 
 ## Hi, I’m Ashrith Balaji Gudla
 
-I build Java applications with Spring Boot. I like working on problems where a small database decision changes what users can do. Can two guests reserve the same bed? Should changing a product price affect an old order? My projects below show how I handle both cases.
+I build Java applications with Spring Boot. I like working on problems where a small database decision changes what users can do. Can two guests reserve the same bed? How long should a train’s last known position stay in the cache? My projects below show how I handle both cases.
 
 I’m currently studying Java concurrency, Spring Security and database design. I use GitHub to share my work and track what I’m learning.
 
@@ -46,21 +46,6 @@ I choose storage based on the project. I use relational databases for linked rec
 
 ## Featured projects
 
-### [Hostel & PG Booking ↗](https://github.com/ashrithBalaji456/Hostel_Booking_Backend)
-
-Two guests can request the same bed at the same time. The booking transaction locks the bed row, and a PostgreSQL exclusion constraint prevents overlapping pending or confirmed stays. A new guest can still check in when the previous booking ends.
-
-`Java 21`  `Spring Boot`  `Spring Data JPA`  `PostgreSQL`
-
-```mermaid
-flowchart LR
-    A[Bed and dates] --> B[Lock bed row]
-    B --> C{Dates overlap?}
-    C -->|Yes| D[Reject booking]
-    C -->|No| E[(Save booking)]
-    E --> F[Commit]
-```
-
 ### [Ashrith Labs App Store ↗](https://github.com/ashrithBalaji456/App_Store_Backend)
 
 I built a catalog that syncs release information from GitHub. The Spring Boot API keeps publishing separate from public update checks, so an installed app can check for a newer published build.
@@ -74,21 +59,6 @@ flowchart LR
     C --> D[Compare versions]
     E[Installed version] --> D
     D --> F[Update result]
-```
-
-### [Order Processing System ↗](https://github.com/ashrithBalaji456/Order_Service_System_Backend)
-
-Each order item stores the unit price at checkout. When a product price changes, earlier orders keep their original totals. Spring validates the order and saves the order and its items in one transaction.
-
-`Java 17`  `Spring Boot`  `Spring Data JPA`  `PostgreSQL`
-
-```mermaid
-flowchart LR
-    A[Order request] --> B[Validate items]
-    C[(Product prices)] --> D[Copy unit prices]
-    B --> D
-    D --> E[Calculate total]
-    E --> F[(Order and items)]
 ```
 
 ### [Railway Tracking ↗](https://github.com/ashrithBalaji456/Railway_Tracking_Backend)
@@ -121,7 +91,22 @@ flowchart LR
     E --> F[Settlement transfers]
 ```
 
-### [Loan & Repayment Ledger ↗](https://github.com/ashrithBalaji456/Money_Ledging_Backend)
+### [Hostel & PG Booking ↗](https://github.com/ashrithBalaji456/Hostel_Booking_Backend)
+
+Two guests can request the same bed at the same time. The booking transaction locks the bed row, and a PostgreSQL exclusion constraint prevents overlapping pending or confirmed stays. A new guest can still check in when the previous booking ends.
+
+`Java 21`  `Spring Boot`  `Spring Data JPA`  `PostgreSQL`
+
+```mermaid
+flowchart LR
+    A[Bed and dates] --> B[Lock bed row]
+    B --> C{Dates overlap?}
+    C -->|Yes| D[Reject booking]
+    C -->|No| E[(Save booking)]
+    E --> F[Commit]
+```
+
+### [Money Lending ↗](https://github.com/ashrithBalaji456/Money_Ledging_Backend)
 
 I modeled borrowers, loans and repayments as related records. A ledger report brings those records together so a borrower’s payment history can be reviewed alongside the original loan.
 
@@ -136,7 +121,31 @@ flowchart LR
     D --> E[Ledger report]
 ```
 
+### Java versions across the five featured repositories
+
+```mermaid
+pie showData
+    title Featured projects by Java version
+    "Java 17" : 3
+    "Java 21" : 2
+```
+
 ## More Java projects
+
+### [Order Processing System ↗](https://github.com/ashrithBalaji456/Order_Service_System_Backend)
+
+Each order item stores the unit price at checkout. When a product price changes, earlier orders keep their original totals. Spring validates the order and saves the order and its items in one transaction.
+
+`Java 17`  `Spring Boot`  `Spring Data JPA`  `PostgreSQL`
+
+```mermaid
+flowchart LR
+    A[Order request] --> B[Validate items]
+    C[(Product prices)] --> D[Copy unit prices]
+    B --> D
+    D --> E[Calculate total]
+    E --> F[(Order and items)]
+```
 
 | Repository | Focus |
 | --- | --- |
@@ -145,15 +154,6 @@ flowchart LR
 | [Nexus Subscription Center](https://github.com/ashrithBalaji456/Nexus_Subscription_Center_Backend) | Recurring subscriptions and lifecycle updates |
 | [Hostel Management](https://github.com/ashrithBalaji456/Hostel_Management_System_Backend) | Hostel administration with Spring Data JPA |
 | [Bank Management](https://github.com/ashrithBalaji456/BankManagement_System) | Banking workflows in Java |
-
-### Java versions across the six featured repositories
-
-```mermaid
-pie showData
-    title Featured projects by Java version
-    "Java 17" : 4
-    "Java 21" : 2
-```
 
 ## GitHub activity
 
